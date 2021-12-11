@@ -84,10 +84,10 @@ Si la conexión es correcta, se pasa al ESTADOESP=4 (estado final) donde se llam
 
 ### Funciones freertos
 
-‘’’
+```
  xTaskCreatePinnedToCore(blink, "blink", 1024, NULL, 1, NULL, ARDUINO_RUNING_CORE);
-  xTaskCreatePinnedToCore(checkcon, "checkcon", 1024, NULL, 1, NULL, ARDUINO_RUNING_CORE);
-‘’’
+ xTaskCreatePinnedToCore(checkcon, "checkcon", 1024, NULL, 1, NULL, ARDUINO_RUNING_CORE);
+```
 La funcion blink lo que haces es hacer parpadear el led de placa según en el estado que se encuentre la variable “ESTADOESP”, estado 0 y 1 parparpadea 100ms, en estado 2 y 3 se encuentra encendido  y en estado 4 se enciende y se apaga cada 1 seg.
 La funcion checkcon se encarga de checkear el tiempo en el que la variable “ESTADOESP” se encuentra en estado 3, si esta variable se encuentra en ese estado por mas de 25seg vuelve al estado 0 para poder cargar los datos nuevamente en modo station.
 
@@ -113,11 +113,10 @@ Una vez ingresados los datos a Node-Red, los envio a mi base de datos llamada IO
 
 •	Creo las tablas que necesito con los parametros necesarios.
 
-‘’’ mysql > create table if not exists datos (id INT AUTO_INCREMENT PRIMARY KEY, temperature FLOAT NOT NULL, id_ sensor VARCHAR(32) NOT NULL, state VARCHAR (32) NOT NULL, time TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=INNODB;’’’
+```
+mysql > create table if not exists datos (id INT AUTO_INCREMENT PRIMARY KEY, temperature FLOAT NOT NULL, id_ sensor VARCHAR(32) NOT NULL, state VARCHAR (32) NOT NULL, time TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=INNODB;
+```
 
-parametros temperature, id_sensor, state deben ser NOT NULL es decir que siempre reciba un valor, de lo contrario no almacena el dato.
-
-•	En nuestro caso mostramos las tablas de esta forma: ‘’’mysql > show tables;’’’
  
 
 •	Al ejecutar el comando select * from datos, vemos lo siguiente
