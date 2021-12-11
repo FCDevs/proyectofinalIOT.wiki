@@ -7,6 +7,8 @@ Para la realización de este proyecto, se propuso enviar el dato de un sensor de
 
 Para la conexión de nuestra ESP32 se utilizo para emular la temperatura el sensor de distancia, que lo conectamos con el pin vcc y pin gnd con los pines vcc y gnd de el sensor, luego el pin TRIG lo conectamos al GPIO12 y el pin ECHO al GPIO13. 
 Luego conectamos un LED con una resistencia en el GPIO26 de la placa.
+
+![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/Conexion.jpg)
  
 
 ## Modo de funcionamiento
