@@ -101,6 +101,8 @@ La funcion checkcon se encarga de checkear el tiempo en el que la variable “ES
 
 ## Node-red
 
+[Link a dashboard de NodeRed](http://fercisneros.ddns.net:1880/ui)
+
 ![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/NodeRed.png)
  
 El Flow de Node-Red cuenta con un Aedes MQTT bróker el cual gestiona la conexión de dos tópicos:
@@ -136,6 +138,8 @@ mysql > create table if not exists datos (id INT AUTO_INCREMENT PRIMARY KEY, tem
 ![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/tabla2.jpg)
 
 ## Grafana
+
+[enlace a grafana](http://fercisneros.ddns.net:3000/)
 
 ![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/grrafana1.png)
 
