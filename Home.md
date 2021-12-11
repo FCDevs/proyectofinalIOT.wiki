@@ -10,12 +10,18 @@ Luego conectamos un LED con una resistencia en el GPIO26 de la placa.
  
 
 ## Modo de funcionamiento
-Al energizar el ESP32, comienza en modo AccesPoint, generando una red Wifi de SSID “MyESP32AP” con contraseña “123456789” [imagen captura wifi]
-Se debe conectar a esta red y a través de un navegador, ingresar a la dirección ip: 192.168.1.44 la cual mostrara un formulario para completar los siguientes datos: [imagen captura1]
+Al energizar el ESP32, comienza en modo AccesPoint, generando una red Wifi de SSID “MyESP32AP” con contraseña “123456789” 
+
+![captura1](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/captura1.jpg)
+
+Se debe conectar a esta red y a través de un navegador, ingresar a la dirección ip: 192.168.1.44 la cual mostrara un formulario para completar los siguientes datos:
 •	SSID del wifi a conectar
 •	Contraseña del wifi a conectar
 •	ID del dispositivo
 •	IP del servidor Ubuntu
+
+![captura2](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/captura2.jpg)
+
 Al enviar estos datos, el ESP32 terminará la conexion del modo AccesPoint e iniciara la conexión Wifi en modo Station. En el caso de que no pueda conectarse a la red wifi o al servidor de Ubuntu, El ESP32 volvera al estado inicial de AccesPoint.
 Una vez establecida la conexion se podrá visualizar los datos en vivo del sensor a través de una pagina web ingresando a la ip del ESP32 [imagen captura2]
 El ESP enviara los datos del sensor en forma de JSON por MQTT al servidor de Ubuntu, donde serán recepcionados por Node-Red. Desde ahí se mostraran a través de la interface grafica y se reenviaran los datos a una base de datos de MySql
@@ -92,6 +98,8 @@ La funcion blink lo que haces es hacer parpadear el led de placa según en el es
 La funcion checkcon se encarga de checkear el tiempo en el que la variable “ESTADOESP” se encuentra en estado 3, si esta variable se encuentra en ese estado por mas de 25seg vuelve al estado 0 para poder cargar los datos nuevamente en modo station.
 
 ## Node-red
+
+![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/NodeRed.png)
  
 El Flow de Node-Red cuenta con un Aedes MQTT bróker el cual gestiona la conexión de dos tópicos:
 •	Led
@@ -109,6 +117,8 @@ Una vez ingresados los datos a Node-Red, los envio a mi base de datos llamada IO
 •	Una vez aquí ejecuto el comando  Sudo mysql
 •	 Una vez que estoy en mysql : ‘’’ mysql > CREATE DATA BASE IOT; ‘’’
 
+![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/tabla1.png)
+
 •	Una vez creada la base de datos debo ejecutar el comando use IOT; para poder trabajar dentro de esa base de datos nueva.
 
 •	Creo las tablas que necesito con los parametros necesarios.
@@ -117,15 +127,19 @@ Una vez ingresados los datos a Node-Red, los envio a mi base de datos llamada IO
 mysql > create table if not exists datos (id INT AUTO_INCREMENT PRIMARY KEY, temperature FLOAT NOT NULL, id_ sensor VARCHAR(32) NOT NULL, state VARCHAR (32) NOT NULL, time TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=INNODB;
 ```
 
- 
+
 
 •	Al ejecutar el comando select * from datos, vemos lo siguiente
  
-
+![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/tabla2.jpg)
 
 ## Grafana
 
+![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/grrafana1.png)
+
 Una vez que empezamos a recibir valores en nuestra base de datos procedemos a mostrarlos y a realizar graficas de tendencias con dichos datos, esto es gracias a la ayuda de grafana.
+
+![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/grafana2.jpg)
 
 •	Procedemos a conectar grafana con nuestra base de datos a travez de nuestro servidor local con el puerto 3306 (localhost:3306) 
  
@@ -134,12 +148,11 @@ Una vez que empezamos a recibir valores en nuestra base de datos procedemos a mo
 
 
 
-
 •	En cada grafico debo distinguir entre los datos de que placa quiero mostrar, distinguiendo asi gracias al parametro id_sensor muestros unicamente los datos que ingresan con dicho id.
 •	Elijo el parametro que quiero mostrar, en nuestro caso la temperatura en funcion del tiempo.
 
- 
 
 
 •	Una vez esto finalizado con cada grafico terminamos y queda de la siguiente manera
  	
+![](https://github.com/FCDevs/proyectofinalIOT/blob/master/Imagenes/grafana3.jpg)
